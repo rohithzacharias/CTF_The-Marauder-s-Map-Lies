@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧙 The Marauder's Map Lies - CTF Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #1a0033 0%, #2d1b4e 100%);
+            color: #f0e7d5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #8b7355;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 0 30px rgba(139, 115, 85, 0.5);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d4af37;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #c9a961;
+            font-style: italic;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+
+        .quote {
+            text-align: center;
+            font-style: italic;
+            color: #a89968;
+            margin: 20px 0;
+            padding: 15px;
+            border-left: 3px solid #d4af37;
+            border-right: 3px solid #d4af37;
+        }
+
+        .difficulty {
+            display: inline-block;
+            background: #2d7a2d;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .story-section {
+            background: rgba(45, 27, 78, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid #8b7355;
+        }
+
+        .story-section h2 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .story-section p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .download-section {
+            text-align: center;
+            margin: 30px 0;
+            padding: 30px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 10px;
+            border: 2px dashed #d4af37;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: #d4af37;
+            color: #1a0033;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            margin: 10px;
+        }
+
+        .download-btn:hover {
+            background: #f0e7d5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        .flag-submit {
+            margin: 30px 0;
+            padding: 25px;
+            background: rgba(45, 27, 78, 0.7);
+            border-radius: 10px;
+            border: 1px solid #8b7355;
+        }
+
+        .flag-submit h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .flag-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #8b7355;
+            border-radius: 5px;
+            color: #f0e7d5;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+
+        .submit-btn {
+            background: #8b7355;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #a89968;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .result.success {
+            background: rgba(45, 122, 45, 0.3);
+            border: 1px solid #2d7a2d;
+            color: #90ee90;
+        }
+
+        .result.error {
+            background: rgba(139, 0, 0, 0.3);
+            border: 1px solid #8b0000;
+            color: #ff6b6b;
+        }
+
+        .hints {
+            background: rgba(139, 115, 85, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid #8b7355;
+        }
+
+        .hints h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .hints ul {
+            list-style-position: inside;
+            line-height: 1.8;
+        }
+
+        .hints li {
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #a89968;
+            font-size: 0.9em;
+        }
+
+        .blink {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.5; }
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #90ee90;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧙 The Marauder's Map Lies</h1>
+        <div style="text-align: center;">
+            <span class="difficulty">EASY</span>
+        </div>
+        <p class="subtitle">"Messrs. Moony, Wormtail, Padfoot, and Prongs proudly present the Marauder's Map."</p>
+
+        <div class="quote">
+            <p>"I solemnly swear that I am up to no good."</p>
+        </div>
+
+        <div class="story-section">
+            <h2>📜 The Challenge</h2>
+            <p>The Marauder's Map never lies… or does it?</p>
+            <p>You've been given access to an ancient magical artifact. Your task is to uncover the <strong>real truth</strong> hidden within.</p>
+            <p><strong>Warning:</strong> Not everything you find can be trusted. The map is known to play tricks on those who don't look carefully enough.</p>
+        </div>
+
+        <div class="download-section">
+            <h3 style="color: #d4af37; margin-bottom: 15px;">📥 Download the Artifact</h3>
+            <p style="margin-bottom: 20px;">Download the Marauder's Map and begin your investigation...</p>
+            <a href="marauders_map.png" download class="download-btn">⬇️ Download marauders_map.png</a>
+        </div>
+
+        <div class="flag-submit">
+            <h3>🚩 Submit Your Flag</h3>
+            <p style="margin-bottom: 15px;">Format: <code>flag{...}</code></p>
+            <input type="text" class="flag-input" id="flagInput" placeholder="Enter the flag here...">
+            <button class="submit-btn" onclick="checkFlag()">Submit Flag</button>
+            <div class="result" id="result"></div>
+        </div>
+
+        <div class="hints">
+            <h3>💡 Tools You Might Need</h3>
+            <ul>
+                <li><code>exiftool</code> - Examine image metadata</li>
+                <li><code>strings</code> - Extract readable strings from files</li>
+                <li><code>binwalk</code> - Analyze and extract embedded files</li>
+                <li><code>xxd</code> or online hex decoders</li>
+                <li><code>base64</code> - Decode Base64 strings</li>
+                <li><code>steghide</code> or <code>zsteg</code> - Steganography tools</li>
+            </ul>
+        </div>
+
+        <div class="story-section">
+            <h2>🎯 Your Mission</h2>
+            <p>1. Download the image</p>
+            <p>2. Use forensics tools to investigate</p>
+            <p>3. Follow the clues carefully</p>
+            <p>4. Don't trust the first thing you find...</p>
+            <p>5. Submit the <strong>real</strong> flag</p>
+        </div>
+
+        <div class="footer">
+            <p>"Mischief Managed" 🗺️</p>
+            <p>Hashes Over Roses 3.0 CTF Challenge</p>
+        </div>
+    </div>
+
+    <script>
+        const correctFlag = "flag{the_map_never_lies}";
+        const fakeFlags = [
+            "flag{mischief_managed}",
+            "flag{you_found_me}"
+        ];
+
+        function checkFlag() {
+            const input = document.getElementById('flagInput').value.trim();
+            const resultDiv = document.getElementById('result');
+            
+            if (input === correctFlag) {
+                resultDiv.className = 'result success';
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = '✅ <strong>Correct!</strong> You\'ve uncovered the truth! The map was indeed lying, but you saw through its deception. Well done!';
+            } else if (fakeFlags.includes(input)) {
+                resultDiv.className = 'result error';
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = '❌ <strong>Incorrect!</strong> This flag is a decoy. The map is playing tricks on you. Look deeper...';
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = '❌ <strong>Incorrect!</strong> That\'s not the right flag. Keep investigating!';
+            }
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('flagInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                checkFlag();
+            }
+        });
+    </script>
+</body>
+</html>

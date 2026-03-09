@@ -1,0 +1,13 @@
+The Marauder's Map - Hidden Clues
+
+Follow the footprints...
+
+Encoded Message:
+47 6f 20 74 6f 20 74 68 65 20 73 6f 75 72 63 65
+
+Congratulations! You found the hidden archive!
+Here's your flag:
+flag{you_found_me}
+
+But wait... are you sure this is the real one?
+The footprints continue deeper...
